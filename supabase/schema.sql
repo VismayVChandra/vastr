@@ -207,7 +207,8 @@ create policy "wardrobe images: owner delete"
 
 -- =========================================================
 -- Migration: fit profile (added after the first release)
--- Run this once on an existing database. Safe to re-run.
+-- ALREADY SET UP? Do NOT re-run this whole file (the policies above would already exist).
+-- Run ONLY the single statement at the bottom of this block. It is safe to repeat.
 -- Holds what suits the person (build, colouring, flattering cuts), used by the stylist.
 -- =========================================================
 alter table public.profiles add column if not exists fit_profile jsonb;

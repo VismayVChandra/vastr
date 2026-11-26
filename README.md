@@ -257,7 +257,7 @@ cp .env.example .env.local
 4. In *Authentication → URL Configuration*, add your site URL(s) (for example `http://localhost:3000` and your production URL) so sign-up and login redirects work.
 5. Restart the dev server. `/signup` and `/login` now create real accounts.
 
-> **Already set up an earlier version?** Re-run just the migration at the very end of [`supabase/schema.sql`](supabase/schema.sql) (`alter table public.profiles add column if not exists fit_profile jsonb;`). Without it everything still works, but a fit profile is kept only on the device it was made on.
+> **Already set up an earlier version?** Do not re-run the whole file (it would fail on policies that already exist). Run only this one statement in the SQL Editor: `alter table public.profiles add column if not exists fit_profile jsonb;`. Without it everything still works, but a fit profile is kept only on the device it was made on.
 
 Row-level security is enabled on every table, so a user can only ever read or write their own data.
 
