@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
-import { History, LogOut, Luggage, Sparkles, UserRound } from "lucide-react";
+import { CircleHelp, History, LogOut, Luggage, Sparkles, UserRound } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { ChipSelect } from "@/components/shared/chip-select";
 import { useAuth } from "@/hooks/use-auth";
+import { useTour } from "@/store/tour-store";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { COLOR_PALETTE } from "@/lib/colors";
 import { BUDGET_OPTIONS, OCCASION_OPTIONS, STYLE_OPTIONS } from "@/types/user";
@@ -25,6 +26,7 @@ import { BUDGET_OPTIONS, OCCASION_OPTIONS, STYLE_OPTIONS } from "@/types/user";
 export default function ProfilePage() {
   const router = useRouter();
   const { profile, updateProfile, signOut, isGuest } = useAuth();
+  const startTour = useTour((s) => s.start);
 
   const [styles, setStyles] = useState<string[]>([]);
   const [favColors, setFavColors] = useState<string[]>([]);
@@ -85,7 +87,7 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <Link
           href="/fit"
           className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card px-4 py-5 text-center hover:border-accent/40 transition-colors"
@@ -114,6 +116,14 @@ export default function ProfilePage() {
           <Luggage className="h-4.5 w-4.5 text-accent" />
           <span className="text-xs font-medium">Trips</span>
         </Link>
+        <button
+          type="button"
+          onClick={() => startTour("app")}
+          className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card px-4 py-5 text-center hover:border-accent/40 transition-colors"
+        >
+          <CircleHelp className="h-4.5 w-4.5 text-accent" />
+          <span className="text-xs font-medium">Take the tour</span>
+        </button>
       </div>
 
       <div className="space-y-6 rounded-2xl border border-border bg-card p-5">

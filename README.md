@@ -130,6 +130,10 @@ A look that works on a Pinterest model can fall flat on you, because bodies and 
 
 <p align="center"><img src="public/screenshots/stylist-chat.png" alt="AI Stylist chat" width="860" /></p>
 
+### A guided intro tour
+
+The first time someone opens the app (once per device), a short interactive tour walks through what Vastr can do: filling the closet from photos, a one-tap look for an occasion, the chat stylist, the 👍/👎 learning, and the fit check. Each step is a small live demo that runs on the same sample photos as the guest demo, so visitors tap, swap shoes, rate looks and toggle their fit profile instead of just reading about them. The tour ends on a "pick your first mission" screen that links into the real features. It is also on the landing page ("See what Vastr can do in 60 seconds", where "try it" starts the guest demo) and can be replayed from the **?** button on Home, the sidebar, or Profile. The demos are scripted: no AI calls, no data read or written.
+
 ### Wardrobe insights
 
 Most worn, forgotten pieces, most versatile items, and detected wardrobe gaps, with product suggestions for whatever is missing.

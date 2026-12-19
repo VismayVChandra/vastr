@@ -6,6 +6,7 @@ import { Sidebar } from "@/components/nav/sidebar";
 import { BottomNav } from "@/components/nav/bottom-nav";
 import { DemoBanner } from "@/components/demo/demo-banner";
 import { DemoSignupDialog } from "@/components/demo/demo-signup-dialog";
+import { TourHost } from "@/components/tour/tour-host";
 import { UploadTray } from "@/components/upload/upload-tray";
 import { BulkReviewDialog } from "@/components/upload/bulk-review-dialog";
 import { useAuth } from "@/hooks/use-auth";
@@ -57,6 +58,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <UploadTray />
       <BulkReviewDialog />
       <DemoSignupDialog />
+      <TourHost context="app" />
     </div>
   );
 }

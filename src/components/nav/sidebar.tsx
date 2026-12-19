@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { NAV_ITEMS } from "./nav-items";
 import { useAuth } from "@/hooks/use-auth";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { TourButton } from "@/components/tour/tour-button";
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -39,6 +40,10 @@ export function Sidebar() {
           );
         })}
       </nav>
+
+      <div className="px-4">
+        <TourButton label className="w-full" />
+      </div>
 
       <Link
         href="/profile"

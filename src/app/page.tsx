@@ -3,14 +3,17 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Play } from "lucide-react";
+import { CircleHelp, Play } from "lucide-react";
 import { startGuestDemo, useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { TourHost } from "@/components/tour/tour-host";
+import { useTour } from "@/store/tour-store";
 
 export default function LandingPage() {
   const router = useRouter();
   const { userId, profile, loading, isDemoMode, isGuest } = useAuth();
+  const startTour = useTour((s) => s.start);
 
   useEffect(() => {
     if (loading) return;
@@ -71,6 +74,13 @@ export default function LandingPage() {
               <Link href="/signup">Create your wardrobe</Link>
             </Button>
           </div>
+          <button
+            type="button"
+            onClick={() => startTour("landing")}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline underline-offset-4"
+          >
+            <CircleHelp className="h-4 w-4" /> See what Vastr can do in 60 seconds
+          </button>
           <p className="text-sm text-muted-foreground">
             No sign-up needed to look around. Already a member?{" "}
             <Link href="/login" className="text-foreground underline underline-offset-4">
@@ -79,6 +89,8 @@ export default function LandingPage() {
           </p>
         </div>
       </main>
+
+      <TourHost context="landing" />
 
       <footer className="mx-auto w-full max-w-5xl px-6 py-6 text-center text-xs text-muted-foreground">
         {isSupabaseConfigured ? "Powered by Supabase" : "Running in local demo mode"}

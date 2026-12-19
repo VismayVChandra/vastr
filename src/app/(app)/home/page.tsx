@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useWardrobeStore } from "@/store/wardrobe-store";
 import { useOutfitStore } from "@/store/outfit-store";
 import { useOutfitGenerator } from "@/hooks/use-outfit-generator";
+import { TourButton } from "@/components/tour/tour-button";
 import { WeatherBadge } from "@/components/home/weather-badge";
 import { QuickActions } from "@/components/home/quick-actions";
 import { OutfitLookCard } from "@/components/outfit/outfit-look-card";
@@ -134,7 +135,10 @@ export default function HomePage() {
           </h1>
           <p className="mt-1 text-muted-foreground">Here&apos;s what I&apos;d recommend today.</p>
         </div>
-        {weather && <WeatherBadge weather={weather} />}
+        <div className="flex items-center gap-2">
+          {weather && <WeatherBadge weather={weather} />}
+          <TourButton className="lg:hidden border border-border" />
+        </div>
       </div>
 
       <div>
